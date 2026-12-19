@@ -297,7 +297,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='bk-file'&&t.files[0]){restaurar(t.files[0]);return}
   if(t.id==='imp-file'&&t.files.length){const fs=[...t.files];t.value='';importar(fs);return}
   if(t.dataset.iok){lote[+t.dataset.iok].ok=t.checked;loteSave();render();return}
-  if(t.dataset.icat){const r=lote[+t.dataset.icat],nd=normD(r.desc);r.cat=t.value;if(nd){lote.forEach(x=>{if(x!==r&&x.fonte===r.fonte&&normD(x.desc)===nd)x.cat=t.value});S.regras[nd]=t.value;salvarRegras()}loteSave();render();return}
+  if(t.dataset.icat){lote[+t.dataset.icat].cat=t.value;loteSave();render();return}
   if(t.id==='s-stop'||t.id==='s-apto'){S.sim={...(S.sim||{}),stop:$('s-stop').value,apto:$('s-apto').checked};render();return}
   if(cur==='financiamento'&&t.id?.startsWith('f-')){S.sim={...(S.sim||{}),...readFin()};const y=scrollY;render();scrollTo(0,y);return}
 });
@@ -316,7 +316,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 const KW=[[/padaria|restaur|lanch|ifood|pizz|cafe|caf[eé]|burger|sushi|almo[cç]o|bistr/i,'Alimentação'],[/mercad|super|hortifr|feira|atacad|assai|carrefour|p[aã]o de a/i,'Mercado/Feira'],[/\bbar\b|cervej|chopp|boteco|pub|show|ingresso|cinema/i,'Rolê'],[/uber|99app|99 |taxi|cabify/i,'Uber/Transporte'],[/enel|eletropaulo|energia/i,'En. Elétrica'],[/vivo|claro|\bnet\b|\btim\b|internet/i,'Internet'],[/netflix|spotify|prime|disney|youtube|max\b|globoplay/i,'Streamings'],[/petz|cobasi|pet|vet/i,'Gatos'],[/posto|shell|ipiranga|combust|moto/i,'Moto'],[/farm|droga|raia|pacheco|m[eé]dic|clinic/i,'Saúde'],[/metr[oô]|bilhete|sptrans/i,'Metrô'],[/loteri|bet/i,'Loteria/Jogos']];
 const normD=s=>String(s||'').toLowerCase().replace(/\d+/g,'').replace(/\s+/g,' ').trim();
 let RT=0;function salvarRegras(){clearTimeout(RT);RT=setTimeout(()=>save('regras/main',{l:Object.entries(S.regras).slice(-1500)}),1500)}
-function sugerir(desc,fonte=impFonte){const nd=normD(desc);let c=(nd&&(S.regras[nd]||S.gastos.find(g=>normD(g.desc)===nd)?.cat))||(KW.find(([r])=>r.test(desc))||[])[1]||(fonte==='VA/VR'?'Alimentação':'Outros');if(fonte==='VA/VR'&&!VAVR_CATS.includes(c))c='Alimentação';return c}
+function sugerir(desc,fonte=impFonte){let c=(KW.find(([r])=>r.test(desc))||[])[1]||'Alimentação';if(fonte==='VA/VR'&&!VAVR_CATS.includes(c))c='Alimentação';return c}
 const lerTexto=f=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result));fr.onerror=no;fr.readAsText(f,/\.ofx$/i.test(f.name)?'latin1':'utf-8')});
 const carregar=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let PDFL=null;
