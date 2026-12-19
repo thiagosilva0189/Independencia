@@ -1,6 +1,6 @@
 # Independência
 
-App pessoal de finanças: gastos por categoria, compras de Tesouro IPCA+ 2060 e a renda projetada para parar de trabalhar.
+App pessoal de finanças: compras de Tesouro IPCA+ 2060, a renda projetada para parar de trabalhar e simulações. Os gastos são importados de extratos e faturas (PDF, OFX ou CSV) e saem como uma coluna por categoria para colar na planilha.
 
 - Abre no navegador e pode ser instalado no Android (Chrome › Instalar app) e no Mac (Chrome › Instalar Independência).
 - Os dados ficam no próprio aparelho e, ao entrar com o Google, num arquivo escondido do Google Drive (`independencia.json`, pasta do app), que só este app lê. Nenhum dado pessoal fica neste repositório.
